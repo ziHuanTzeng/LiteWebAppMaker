@@ -56,3 +56,9 @@ LiteWebAppMaker/
     ├── LiteWebApp.Runner/          # 純 Win32 + WebView2 單實例共用核心、半透明浮層與左側滑出面板
     └── LiteWebApp.Studio/          # WinUI 3 應用程式製作與管理介面
 ```
+---
+
+## 協作者與致謝
+
+* **專案發起與需求規劃**：[@ziHuanTzeng](https://github.com/ziHuanTzeng)
+* **AI 協作開發（架構設計、WinUI 3 / Win32 WebView2 實作與除錯）**：Antigravity (Google DeepMind)
