@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RootNamespace>LiteWebApp.Studio</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>LiteWebApp.Studio</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.7.260224002" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LiteWebApp.Shared\LiteWebApp.Shared.csproj" />
+    <ProjectReference Include="..\LiteWebApp.Runner\LiteWebApp.Runner.csproj"
+                      ReferenceOutputAssembly="false"
+                      Private="false" />
+  </ItemGroup>
+
+  <Target Name="CopyRunnerToOutput" AfterTargets="Build">
+    <PropertyGroup>
+      <RunnerBuildDir>$(MSBuildThisFileDirectory)..\LiteWebApp.Runner\bin\$(Platform)\$(Configuration)\net8.0-windows\$(RuntimeIdentifier)\</RunnerBuildDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <RunnerFiles Include="$(RunnerBuildDir)**\*.*" Exclude="$(RunnerBuildDir)**\*.pdb;$(RunnerBuildDir)**\*.xml" />
+    </ItemGroup>
+    <RemoveDir Directories="$(TargetDir)Runner" />
+    <Copy SourceFiles="@(RunnerFiles)"
+          DestinationFiles="@(RunnerFiles->'$(TargetDir)Runner\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>
