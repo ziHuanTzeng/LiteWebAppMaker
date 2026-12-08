@@ -1,0 +1,25 @@
+# Build outputs
+bin/
+obj/
+dist/
+out/
+Publish/
+
+# Visual Studio & IDE files
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# NuGet & packages
+*.nupkg
+*.snupkg
+packages/
+
+# OS & temporary files
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
